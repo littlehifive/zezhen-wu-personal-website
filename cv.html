@@ -20,15 +20,146 @@
     </script>
 
 <script>
+// Auto-reload script - checks for changes every 1 second
 (function() {
-  const ws = new WebSocket('ws://localhost:8080');
-  ws.onmessage = function(event) {
-    if (event.data === 'reload') {
-      window.location.reload();
-    }
-  };
+  let lastModified = null;
+  
+  function checkForChanges() {
+    fetch(window.location.href, { 
+      method: 'HEAD',
+      cache: 'no-cache'
+    })
+    .then(response => {
+      const modified = response.headers.get('last-modified');
+      if (lastModified && modified !== lastModified) {
+        window.location.reload();
+      }
+      lastModified = modified;
+    })
+    .catch(() => {}); // Ignore errors
+  }
+  
+  // Check every second
+  setInterval(checkForChanges, 1000);
+  
+  // Initial check after 1 second
+  setTimeout(checkForChanges, 1000);
 })();
-</script></head>
+</script>
+
+<style>
+.biscuit-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--wp--preset--color--background);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    border-radius: 8px;
+    transition: opacity 0.5s ease-out;
+}
+
+.biscuit-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.biscuit-container {
+    text-align: center;
+    max-width: 400px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.biscuit-image {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+}
+
+.biscuit-image:hover {
+    transform: scale(1.05);
+}
+
+.biscuit-image:active {
+    transform: scale(0.95);
+}
+
+.biscuit-text {
+    margin: 2rem 0 1rem 0;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: var(--wp--preset--color--foreground);
+    white-space: nowrap;
+}
+
+.biscuit-instruction {
+    font-size: 0.9rem;
+    color: var(--wp--preset--color--tertiary);
+    font-style: italic;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 4px;
+    background: var(--wp--preset--color--tertiary);
+    border-radius: 2px;
+    margin-top: 1rem;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(45deg, #4A90E2, #6B5B95);
+    width: 0%;
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+
+.cv-container {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 200px);
+    border: 1px solid var(--wp--preset--color--tertiary);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.hearts {
+    position: absolute;
+    pointer-events: none;
+    font-size: 1.5rem;
+    color: #ff69b4;
+    animation: float-heart 2s ease-out forwards;
+    z-index: 20;
+}
+
+@keyframes float-heart {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(0.8);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-100px) scale(1.2);
+    }
+}
+</style></head>
 <body>
     <!-- Global Toolbar -->
     <div class="global-toolbar">
@@ -90,13 +221,30 @@
                         <article>
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
                                 <h1>Curriculum Vitae</h1>
-                                <div class="wp-block-button">
+                                <div class="wp-block-button" id="download-button" style="opacity: 0; pointer-events: none; transition: opacity 0.5s ease;">
                                     <a href="assets/cv.pdf" target="_blank" class="wp-block-button__link">Download PDF</a>
                                 </div>
                             </div>
                             
-                            <div class="cv-viewer" style="width: 100%; height: calc(100vh - 200px); border: 1px solid var(--wp--preset--color--tertiary); border-radius: 8px; overflow: hidden;">
-                                <embed src="assets/cv.pdf" type="application/pdf" width="100%" height="100%" style="border: none;">
+                            <div class="cv-container">
+                                <div class="biscuit-overlay" id="biscuit-overlay">
+                                    <div class="biscuit-container">
+                                        <img src="assets/img/biscuit.jpeg" alt="Biscuit the bunny" class="biscuit-image" id="biscuit-image">
+                                        <div class="biscuit-text">
+                                            🐰 Meet Biscuit! He's the guardian of my CV.
+                                        </div>
+                                        <div class="biscuit-text">
+                                            Give him some love and pets to unlock it!
+                                        </div>
+                                        <div class="biscuit-instruction">
+                                            Click and hold to pet Biscuit
+                                        </div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" id="progress-fill"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <embed src="assets/cv.pdf" type="application/pdf" width="100%" height="100%" style="border: none;" id="cv-pdf">
                             </div>
                         </article>
                         
@@ -122,6 +270,77 @@
             document.documentElement.setAttribute('data-theme', newTheme);
             localStorage.setItem('theme', newTheme);
         });
+        
+        // Biscuit petting interaction
+        let progress = 0;
+        let isInteracting = false;
+        let interactionTimer;
+        
+        const biscuitImage = document.getElementById('biscuit-image');
+        const progressFill = document.getElementById('progress-fill');
+        const biscuitOverlay = document.getElementById('biscuit-overlay');
+        const downloadButton = document.getElementById('download-button');
+        
+        function createHeart(x, y) {
+            const heart = document.createElement('div');
+            heart.textContent = '💖';
+            heart.className = 'hearts';
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                document.body.removeChild(heart);
+            }, 2000);
+        }
+        
+        function updateProgress() {
+            if (isInteracting && progress < 100) {
+                progress += 2;
+                progressFill.style.width = progress + '%';
+                
+                if (progress >= 100) {
+                    setTimeout(() => {
+                        biscuitOverlay.classList.add('hidden');
+                        downloadButton.style.opacity = '1';
+                        downloadButton.style.pointerEvents = 'auto';
+                    }, 500);
+                }
+            } else if (!isInteracting && progress > 0) {
+                progress -= 0.5;
+                progressFill.style.width = Math.max(0, progress) + '%';
+            }
+        }
+        
+        function startInteraction(event) {
+            isInteracting = true;
+            const rect = biscuitImage.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+            createHeart(x + (Math.random() - 0.5) * 60, y + (Math.random() - 0.5) * 60);
+        }
+        
+        function stopInteraction() {
+            isInteracting = false;
+        }
+        
+        // Mouse events
+        biscuitImage.addEventListener('mousedown', startInteraction);
+        biscuitImage.addEventListener('mouseup', stopInteraction);
+        biscuitImage.addEventListener('mouseleave', stopInteraction);
+        
+        // Touch events for mobile
+        biscuitImage.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            startInteraction(e);
+        });
+        biscuitImage.addEventListener('touchend', (e) => {
+            e.preventDefault();
+            stopInteraction();
+        });
+        
+        // Update progress continuously
+        setInterval(updateProgress, 50);
     </script>
 </body>
 </html>
