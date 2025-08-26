@@ -18,7 +18,17 @@
         const defaultTheme = savedTheme || systemTheme;
         document.documentElement.setAttribute('data-theme', defaultTheme);
     </script>
-</head>
+
+<script>
+(function() {
+  const ws = new WebSocket('ws://localhost:8080');
+  ws.onmessage = function(event) {
+    if (event.data === 'reload') {
+      window.location.reload();
+    }
+  };
+})();
+</script></head>
 <body>
     <!-- Global Toolbar -->
     <div class="global-toolbar">

@@ -12,5 +12,8 @@
     "portfolio"
   ],
   "author": "Zezhen Wu",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "ws": "^8.18.3"
+  }
 }
