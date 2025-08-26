@@ -213,7 +213,25 @@
     </div>
     <!-- Mobile Header -->
     <header class="mobile-header">
-        <h2 class="wp-block-site-title">Zezhen Wu</h2>
+        <div class="mobile-header-title">
+            <a href="index.html"><div class="mobile-profile-image" role="img" aria-label="Zezhen Wu"></div></a>
+            <h2 class="wp-block-site-title">Zezhen Wu</h2>
+        </div>
+        <nav class="mobile-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="publications.html">Publications</a></li>
+                <li class="current-menu-item"><a href="cv.html">CV</a></li>
+            </ul>
+        </nav>
+        <div class="mobile-social">
+            <a href="https://www.linkedin.com/in/zezhenwu/" target="_blank" rel="noopener">LinkedIn</a>
+            <span class="separator">·</span>
+            <a href="https://github.com/littlehifive" target="_blank" rel="noopener">GitHub</a>
+            <span class="separator">·</span>
+            <a href="https://medium.com/@wuzezhen33" target="_blank" rel="noopener">Blog</a>
+        </div>
     </header>
     
     <!-- Main Content -->
@@ -280,6 +298,13 @@
                                     </div>
                                 </div>
                                 <embed src="assets/cv.pdf" type="application/pdf" width="100%" height="100%" style="border: none;" id="cv-pdf">
+                                <div class="mobile-pdf-fallback" id="pdf-fallback">
+                                    <h3>📄 CV Document</h3>
+                                    <p>PDF viewer may not be available on mobile devices.</p>
+                                    <div class="wp-block-button">
+                                        <a href="assets/cv.pdf" target="_blank" class="wp-block-button__link">View PDF in New Tab</a>
+                                    </div>
+                                </div>
                             </div>
                         </article>
                         
@@ -379,6 +404,28 @@
             e.preventDefault();
             handleBiscuitClick(e);
         });
+        
+        // Mobile PDF handling
+        function handleMobilePDF() {
+            const isMobile = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 768;
+            const pdfEmbed = document.getElementById('cv-pdf');
+            const pdfFallback = document.getElementById('pdf-fallback');
+            
+            if (isMobile) {
+                // On mobile, show fallback after Biscuit interaction
+                const checkForReveal = setInterval(() => {
+                    if (biscuitOverlay.classList.contains('hidden')) {
+                        setTimeout(() => {
+                            pdfFallback.style.display = 'block';
+                        }, 500);
+                        clearInterval(checkForReveal);
+                    }
+                }, 500);
+            }
+        }
+        
+        // Check for mobile after page load
+        setTimeout(handleMobilePDF, 1000);
     </script>
 </body>
 </html>
