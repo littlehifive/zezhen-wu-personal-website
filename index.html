@@ -58,33 +58,7 @@
         document.documentElement.setAttribute('data-theme', defaultTheme);
     </script>
 
-<script>
-// Auto-reload script - checks for changes every 1 second
-(function() {
-  let lastModified = null;
-  
-  function checkForChanges() {
-    fetch(window.location.href, { 
-      method: 'HEAD',
-      cache: 'no-cache'
-    })
-    .then(response => {
-      const modified = response.headers.get('last-modified');
-      if (lastModified && modified !== lastModified) {
-        window.location.reload();
-      }
-      lastModified = modified;
-    })
-    .catch(() => {}); // Ignore errors
-  }
-  
-  // Check every second
-  setInterval(checkForChanges, 1000);
-  
-  // Initial check after 1 second
-  setTimeout(checkForChanges, 1000);
-})();
-</script></head>
+</head>
 <body>
     <!-- Global Toolbar -->
     <div class="global-toolbar">

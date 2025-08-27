@@ -7,6 +7,19 @@
     <meta name="description" content="Curriculum Vitae of Zezhen Wu, Ph.D. - Behavioral Scientist specializing in data science for social impact, AI evaluation, and educational interventions.">
     <meta name="keywords" content="Zezhen Wu CV, curriculum vitae, behavioral scientist, Ph.D., research experience, publications">
     
+    <!-- Open Graph and Twitter Card meta tags -->
+    <meta property="og:title" content="CV - Zezhen Wu, Ph.D.">
+    <meta property="og:description" content="Curriculum Vitae of Zezhen Wu, Ph.D. - Behavioral Scientist specializing in data science for social impact, AI evaluation, and educational interventions.">
+    <meta property="og:image" content="https://zezhenwu.com/assets/img/zezhen-profile.jpg">
+    <meta property="og:url" content="https://zezhenwu.com/cv.html">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CV - Zezhen Wu, Ph.D.">
+    <meta name="twitter:description" content="Curriculum Vitae of Zezhen Wu, Ph.D. - Behavioral Scientist specializing in data science for social impact.">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://zezhenwu.com/cv.html">
+    
     <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
     <link rel="stylesheet" href="assets/css/bjork-style.css">
     
@@ -19,33 +32,7 @@
         document.documentElement.setAttribute('data-theme', defaultTheme);
     </script>
 
-<script>
-// Auto-reload script - checks for changes every 1 second
-(function() {
-  let lastModified = null;
-  
-  function checkForChanges() {
-    fetch(window.location.href, { 
-      method: 'HEAD',
-      cache: 'no-cache'
-    })
-    .then(response => {
-      const modified = response.headers.get('last-modified');
-      if (lastModified && modified !== lastModified) {
-        window.location.reload();
-      }
-      lastModified = modified;
-    })
-    .catch(() => {}); // Ignore errors
-  }
-  
-  // Check every second
-  setInterval(checkForChanges, 1000);
-  
-  // Initial check after 1 second
-  setTimeout(checkForChanges, 1000);
-})();
-</script>
+
 
 <style>
 .biscuit-overlay {
