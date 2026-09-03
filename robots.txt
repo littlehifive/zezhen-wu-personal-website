@@ -7,8 +7,6 @@ Sitemap: https://zezhenwu.com/sitemap.xml
 # Allow crawling of all content
 Allow: /assets/
 Allow: /about.html
-Allow: /publications.html
-Allow: /cv.html
 
 # Disallow development-related files
 Disallow: /server.py

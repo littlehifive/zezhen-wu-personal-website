@@ -466,6 +466,19 @@ p {
     box-shadow: 0 4px 12px rgba(41, 41, 41, 0.3);
 }
 
+.wp-block-button.substack-button .wp-block-button__link {
+    background-color: white;
+    color: #FF6719;
+    border: 2px solid #FF6719;
+}
+
+.wp-block-button.substack-button .wp-block-button__link:hover {
+    background-color: #FF6719;
+    color: white;
+    border-color: #FF6719;
+    box-shadow: 0 4px 12px rgba(255, 103, 25, 0.3);
+}
+
 /* Separator */
 .wp-block-separator {
     border: none;

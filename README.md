@@ -6,10 +6,9 @@ Website available at [zezhenwu.com](http://zezhenwu.com/).
 
 ## Website Structure
 
-The website is built as a static HTML site with three main pages:
+The website is built as a static HTML site with two main pages:
 - **Home** (`index.html`) - Introduction and overview
 - **About** (`about.html`) - Background, current role, and research interests
-- **Publications** (`publications.html`) - Complete list of academic publications
 
 ## Local Development
 
@@ -42,15 +41,15 @@ Simply upload all files maintaining the directory structure.
 ```
 ├── index.html          # Home page
 ├── about.html          # About page
-├── publications.html   # Publications page
+├── 404.html            # Not-found page
 ├── assets/
 │   ├── css/
-│   │   └── style.css  # Main stylesheet
-│   ├── img/
-│   │   ├── zezhen-profile.jpg
-│   │   ├── favicon.ico
-│   │   └── icons/     # SVG icons
-│   └── cv.pdf         # CV document
+│   │   └── bjork-style.css  # Main stylesheet
+│   ├── fonts/         # Albert Sans variable fonts
+│   └── img/
+│       ├── zezhen-profile.jpg
+│       ├── favicon.ico
+│       └── icons/     # SVG icons
 ├── package.json       # NPM scripts
 └── README.md          # This file
 ```

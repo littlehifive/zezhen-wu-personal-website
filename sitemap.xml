@@ -2,31 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://zezhenwu.com/</loc>
-        <lastmod>2025-01-27</lastmod>
+        <lastmod>2026-09-02</lastmod>
         <changefreq>monthly</changefreq>
         <priority>1.0</priority>
     </url>
     <url>
         <loc>https://zezhenwu.com/about.html</loc>
-        <lastmod>2025-01-27</lastmod>
+        <lastmod>2026-09-02</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://zezhenwu.com/publications.html</loc>
-        <lastmod>2025-01-27</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://zezhenwu.com/cv.html</loc>
-        <lastmod>2025-01-27</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://zezhenwu.com/404.html</loc>
-        <lastmod>2025-01-27</lastmod>
+        <lastmod>2026-09-02</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.1</priority>
     </url>

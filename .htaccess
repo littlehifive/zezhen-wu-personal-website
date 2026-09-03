@@ -17,8 +17,9 @@ RewriteRule ^(.*)$ $1.html [NC,L]
 # Handle index page
 RewriteRule ^$ index.html [L]
 
-# Redirect old URLs to new ones (if any)
-# RewriteRule ^old-page$ /new-page [R=301,L]
+# Redirect removed pages
+RewriteRule ^publications(\.html)?$ / [R=301,L]
+RewriteRule ^cv(\.html)?$ / [R=301,L]
 
 # Set proper MIME types
 AddType text/html .html
