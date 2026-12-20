@@ -1,66 +1,33 @@
 # Zezhen Wu Personal Website
 
-Personal website for Zezhen Wu, Ph.D. - Behavioral Scientist specializing in data science for social impact, AI systems evaluation, and educational interventions.
+Personal website for Zezhen Wu, Ph.D., live at [zezhenwu.com](https://zezhenwu.com/).
 
-Website available at [zezhenwu.com](http://zezhenwu.com/).
+## Deployment
 
-## Website Structure
+Every push to `main` deploys the site to GitHub Pages through `.github/workflows/deploy.yml`. The custom domain is set in the repo's Pages settings.
 
-The website is built as a static HTML site with two main pages:
-- **Home** (`index.html`) - Introduction and overview
-- **About** (`about.html`) - Background, current role, and research interests
+## Local preview
 
-## Local Development
-
-To run the website locally, you can use either Python or Node.js:
-
-### Using Python (if installed):
 ```bash
 python3 -m http.server 8000
 ```
 
-### Using Node.js/npm:
-```bash
-npm run serve-npm
-```
+Then open `http://localhost:8000`.
 
-Then open your browser and navigate to `http://localhost:8000`
-
-## Deployment
-
-This is a static website that can be deployed to any static hosting service:
-- GitHub Pages
-- Netlify
-- Vercel
-- Or any web server
-
-Simply upload all files maintaining the directory structure.
-
-## Directory Structure
+## Structure
 
 ```
 ├── index.html          # Home page
 ├── about.html          # About page
 ├── 404.html            # Not-found page
-├── assets/
-│   ├── css/
-│   │   └── bjork-style.css  # Main stylesheet
-│   ├── fonts/         # Albert Sans variable fonts
-│   └── img/
-│       ├── zezhen-profile.jpg
-│       ├── favicon.ico
-│       └── icons/     # SVG icons
-├── package.json       # NPM scripts
-└── README.md          # This file
+├── robots.txt
+├── sitemap.xml
+└── assets/
+    ├── css/bjork-style.css
+    ├── fonts/          # Albert Sans variable fonts
+    └── img/            # Profile photo, favicon
 ```
-
-## Technologies Used
-
-- Pure HTML5
-- CSS3 with CSS Variables
-- Responsive design
-- SEO optimized with structured data
 
 ## License
 
-MIT License - See LICENSE file for details
+MIT. See LICENSE.
